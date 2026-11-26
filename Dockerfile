@@ -1,4 +1,4 @@
-ARG NEXTCLOUD_BASE_IMAGE_TAG=33.0.10.3-2
+ARG NEXTCLOUD_BASE_IMAGE_TAG=34.0.6.3-1
 
 FROM docker.sunet.se/drive/nextcloud-base:${NEXTCLOUD_BASE_IMAGE_TAG} AS build
 
@@ -6,30 +6,30 @@ FROM docker.sunet.se/drive/nextcloud-base:${NEXTCLOUD_BASE_IMAGE_TAG} AS build
 ARG announcementcenter_version=7.5.1
 ARG assistant_version=3.5.1
 ARG auto_groups_version=1.8.1
-ARG calendar_version=6.6.4
+ARG calendar_version=6.7.0
 ARG checksum_version=2.1.2
-ARG collectives_version=4.7.1
-ARG contacts_version=8.9.2
-ARG deck_version=1.17.8
+ARG collectives_version=4.8.0
+ARG contacts_version=8.10.0
+ARG deck_version=1.18.7
 ARG dicomviewer_version=2.3.3
 ARG edusign_version=0.0.15
 ARG eurooffice_version=11.0.6
-ARG files_accesscontrol_version=4.0.2
-ARG files_automatedtagging_version=4.0.1
-ARG files_retention_version=4.0.1
-ARG forms_version=5.4.1
-ARG groupfolders_version=21.0.15
+ARG files_accesscontrol_version=5.0.1
+ARG files_automatedtagging_version=5.0.1
+ARG files_retention_version=5.0.0
+ARG forms_version=5.4.4
+ARG groupfolders_version=22.0.7
 ARG guests_version=4.10.1
 ARG integration_jupyterhub_version=0.2.5
 ARG integration_oidc_version=0.1.11
 ARG integration_openai_version=4.5.2
 ARG login_notes_version=1.9.0
 ARG polls_version=9.3.0
-ARG richdocuments_version=10.3.2
+ARG richdocuments_version=11.1.3
 ARG sharelisting_version=1.3.0
 ARG stepupauth_version=0.2.4
 ARG tasks_version=0.18.1
-ARG terms_of_service_version=4.7.3
+ARG terms_of_service_version=4.8.1
 ARG theming_customcss_version=1.22.0
 ARG twofactor_admin_version=4.13.0
 ARG twofactor_webauthn_version=2.7.1
