@@ -1,10 +1,10 @@
-ARG NEXTCLOUD_BASE_IMAGE_TAG=34.0.6.3-1
+ARG NEXTCLOUD_BASE_IMAGE_TAG=34.0.6.3-2
 
 FROM docker.sunet.se/drive/nextcloud-base:${NEXTCLOUD_BASE_IMAGE_TAG} AS build
 
 # Apps from appstore
 ARG announcementcenter_version=7.5.1
-ARG assistant_version=3.5.1
+ARG assistant_version=3.5.2
 ARG auto_groups_version=1.8.1
 ARG calendar_version=6.7.0
 ARG checksum_version=2.1.2
@@ -17,7 +17,7 @@ ARG eurooffice_version=11.0.6
 ARG files_accesscontrol_version=5.0.1
 ARG files_automatedtagging_version=5.0.1
 ARG files_retention_version=5.0.0
-ARG forms_version=5.4.4
+ARG forms_version=5.4.5
 ARG groupfolders_version=22.0.7
 ARG guests_version=4.10.1
 ARG integration_jupyterhub_version=0.2.5
