@@ -1,4 +1,4 @@
-ARG NEXTCLOUD_BASE_IMAGE_TAG=34.0.6.3-2
+ARG NEXTCLOUD_BASE_IMAGE_TAG=34.0.6.3-3
 
 FROM docker.sunet.se/drive/nextcloud-base:${NEXTCLOUD_BASE_IMAGE_TAG} AS build
 
@@ -6,7 +6,7 @@ FROM docker.sunet.se/drive/nextcloud-base:${NEXTCLOUD_BASE_IMAGE_TAG} AS build
 ARG announcementcenter_version=7.5.1
 ARG assistant_version=3.5.2
 ARG auto_groups_version=1.8.1
-ARG calendar_version=6.7.0
+ARG calendar_version=6.7.1
 ARG checksum_version=2.1.2
 ARG collectives_version=4.8.0
 ARG contacts_version=8.10.0
@@ -35,6 +35,10 @@ ARG twofactor_admin_version=4.13.0
 ARG twofactor_webauthn_version=2.7.1
 
 # Not published
+ARG governance_version=1.0.1
+ARG governance_build=f7c4bf61
+ARG grc_sharereview_version=1.0.0
+ARG grc_sharereview_build=4b2fbe87
 ARG imap_manager_version=0.0.7
 ARG prismaapprove_version=0.7.1
 ARG rds_ng_version=1.5.0
@@ -105,6 +109,10 @@ RUN wget -q https://github.com/nextcloud-releases/twofactor_admin/releases/downl
 RUN wget -q https://github.com/nextcloud-releases/twofactor_webauthn/releases/download/v${twofactor_webauthn_version}/twofactor_webauthn-v${twofactor_webauthn_version}.tar.gz -O /tmp/twofactor_webauthn.tar.gz \
   && cd /tmp && tar xf /tmp/twofactor_webauthn.tar.gz && mv /tmp/twofactor_webauthn /var/www/html/custom_apps
 # Not published
+RUN wget -q https://download.nextcloud.com/.customers/Governance/governance-v${governance_version}-${governance_build}.tar.gz -O /tmp/governance.tar.gz \
+  && cd /tmp && tar xf /tmp/governance.tar.gz && mv /tmp/governance /var/www/html/custom_apps/
+RUN wget -q https://download.nextcloud.com/.customers/Governance/grc_sharereview-v${grc_sharereview_version}-${grc_sharereview_build}.tar.gz -O /tmp/grc_sharereview.tar.gz \
+  && cd /tmp && tar xf /tmp/grc_sharereview.tar.gz && mv /tmp/grc_sharereview /var/www/html/custom_apps/
 RUN wget -q https://github.com/SUNET/nextcloud-imap_manager/releases/download/v${imap_manager_version}/imap_manager-${imap_manager_version}.tar.gz -O /tmp/imap_manager.tar.gz \
   && cd /tmp && tar xf /tmp/imap_manager.tar.gz && mv /tmp/imap_manager /var/www/html/custom_apps/
 RUN wget -q https://platform.sunet.se/SUNET/nextcloud-prisma-approve/releases/download/v${prismaapprove_version}/prismaapprove-${prismaapprove_version}.tar.gz -O /tmp/prismaapprove.tar.gz \
