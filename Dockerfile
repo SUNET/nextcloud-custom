@@ -15,6 +15,7 @@ ARG dicomviewer_version=2.3.3
 ARG edusign_version=0.0.15
 ARG eurooffice_version=11.0.7
 ARG files_accesscontrol_version=5.0.2
+ARG files_antivirus_version=6.5.1
 ARG files_automatedtagging_version=5.0.1
 ARG files_retention_version=5.0.0
 ARG forms_version=5.5.0
@@ -72,6 +73,8 @@ RUN wget -q https://github.com/nextcloud-releases/eurooffice/releases/download/v
   && cd /tmp && tar xf /tmp/eurooffice.tar.gz && mv /tmp/eurooffice /var/www/html/custom_apps/
 RUN wget -q https://github.com/nextcloud-releases/files_accesscontrol/releases/download/v${files_accesscontrol_version}/files_accesscontrol-v${files_accesscontrol_version}.tar.gz -O /tmp/files_accesscontrol.tar.gz \
   && cd /tmp && tar xf /tmp/files_accesscontrol.tar.gz && mv /tmp/files_accesscontrol /var/www/html/custom_apps/
+RUN wget -q https://github.com/nextcloud-releases/files_antivirus/releases/download/v${files_antivirus_version}/files_antivirus-v${files_antivirus_version}.tar.gz -O /tmp/files_antivirus.tar.gz \
+  && cd /tmp && tar xf /tmp/files_antivirus.tar.gz && mv /tmp/files_antivirus /var/www/html/custom_apps/
 RUN wget -q https://github.com/nextcloud-releases/files_automatedtagging/releases/download/v${files_automatedtagging_version}/files_automatedtagging-v${files_automatedtagging_version}.tar.gz -O /tmp/files_automatedtagging.tar.gz \
   && cd /tmp && tar xf /tmp/files_automatedtagging.tar.gz && mv /tmp/files_automatedtagging /var/www/html/custom_apps/
 RUN wget -q https://github.com/nextcloud-releases/files_retention/releases/download/v${files_retention_version}/files_retention-v${files_retention_version}.tar.gz -O /tmp/files_retention.tar.gz \
