@@ -1,8 +1,8 @@
 ---
 environment_variables:
-  NEXTCLOUD_VERSION: "33.0.10.3-2"
+  NEXTCLOUD_VERSION: "33.0.10.3-3"
 git:
-  branch: main
+  branch: v33-maintenance
 triggers:
   cron: "@daily"
 clean_workspace: true
@@ -11,5 +11,4 @@ builders:
 docker_name: drive/nextcloud-custom
 docker_tags:
   - "${NEXTCLOUD_VERSION}"
-  - "latest"
 docker_no_cache: true
